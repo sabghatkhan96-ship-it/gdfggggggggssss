@@ -16,7 +16,7 @@ body {
   padding: 16px;
 }
 
-/* Desktop 2-column stage: Video Player + 300x250 Companion Ad */
+/* Centered stage for Video Player */
 .desktop-stage {
   display: flex;
   align-items: center;
@@ -128,7 +128,7 @@ body {
   pointer-events: none;
 }
 
-/* Non-blocking Tap-to-Chat CTA pill */
+/* Non-blocking Tap-to-Chat pill */
 .tap-cta {
   position: absolute;
   top: 56px;
@@ -138,6 +138,10 @@ body {
   max-width: 290px;
   z-index: 6;
   display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -326,68 +330,6 @@ body {
   animation: parpadeo 1s infinite;
 }
 
-/* Desktop Companion Sidebar & Adsterra 300x250 Slot */
-.desktop-sidebar {
-  width: 324px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
-.adult-notice {
-  background: #121217;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-
-.adult-notice__pill {
-  display: inline-block;
-  background: #ff0d76;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  margin-bottom: 8px;
-}
-
-.adult-notice p {
-  font-size: 13px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.ad-slot {
-  background: #111116;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  display: block;
-  text-align: center;
-  padding: 10px;
-  overflow: hidden;
-}
-
-.ad-slot iframe {
-  display: block;
-  margin: 0 auto;
-  max-width: 100%;
-}
-
-.ad-slot--300x250 {
-  width: 324px;
-  min-height: 272px;
-}
-
-.ad-slot__label {
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.45);
-  text-align: center;
-}
-
 .site-footer {
   margin-top: 14px;
   font-size: 12px;
@@ -395,31 +337,21 @@ body {
   text-align: center;
 }
 
-/* Tablet / Mobile fallback: keep 300x250 visible below player instead of hiding it */
+/* Tablet / Mobile responsive layout */
 @media (max-width: 740px) {
   body {
-    padding: 0 0 18px;
+    padding: 0 0 12px;
   }
 
   .desktop-stage {
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
   }
 
   .app__videos {
-    height: 82vh;
+    height: calc(100vh - 48px);
     width: 100%;
     max-width: 100%;
     border-radius: 0;
-  }
-
-  .desktop-sidebar {
-    width: 100%;
-    max-width: 340px;
-    padding: 0 8px;
-  }
-
-  .ad-slot--300x250 {
-    width: 100%;
   }
 }
