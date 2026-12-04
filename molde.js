@@ -244,7 +244,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
     if (chatBtn) {
         chatBtn.addEventListener('click', () => {
-            nextStream();
+            const liveLink = document.querySelector('.downloadbtno--live');
+            if (liveLink && liveLink.href) {
+                window.open(liveLink.href, '_blank', 'noopener,noreferrer');
+            }
         });
     }
 
