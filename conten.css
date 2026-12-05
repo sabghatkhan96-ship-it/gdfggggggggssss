@@ -16,11 +16,12 @@ body {
   padding: 16px;
 }
 
-/* Centered stage for Video Player */
+/* Centered 2-column stage: Video Player + 300x250 Companion Ad */
 .desktop-stage {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: clamp(18px, 3vw, 36px);
   width: 100%;
   max-width: 860px;
 }
@@ -329,6 +330,32 @@ body {
   animation: parpadeo 1s infinite;
 }
 
+/* Right Companion Sidebar (300x250 Banner) */
+.desktop-sidebar {
+  width: 314px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.ad-slot {
+  background: #111116;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.ad-slot--300x250 {
+  width: 314px;
+  min-height: 264px;
+}
+
 .site-footer {
   margin-top: 14px;
   font-size: 12px;
@@ -344,13 +371,18 @@ body {
 
   .desktop-stage {
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
   }
 
   .app__videos {
-    height: calc(100vh - 48px);
+    height: 82vh;
     width: 100%;
     max-width: 100%;
     border-radius: 0;
+  }
+
+  .desktop-sidebar {
+    width: 100%;
+    padding: 0 8px;
   }
 }
