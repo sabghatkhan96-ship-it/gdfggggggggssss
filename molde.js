@@ -1,107 +1,54 @@
-const canvas = document.getElementById('interactiveCanvas');
-const ctx = canvas ? canvas.getContext('2d') : null;
-const stageCard = document.querySelector('.app__videos');
-const cursorGlow = document.getElementById('cursorGlow');
-const nameElement = document.getElementById('randomName');
-const textElement = document.getElementById('randomText');
-const viewerCount = document.getElementById('viewerCount');
-const likeBtn = document.getElementById('likeBtn');
-const likeCount = document.getElementById('likeCount');
-const chatBtn = document.getElementById('chatBtn');
-const shareBtn = document.getElementById('shareBtn');
+const wallStage = document.getElementById('wallStage');
+const stageCanvas = document.getElementById('stageCanvas');
+const ctx = stageCanvas ? stageCanvas.getContext('2d') : null;
+const windows = document.querySelectorAll('[data-tilt]');
+const shareButtons = document.querySelectorAll('[data-share]');
 
-const nombresAleatorios = [
-    "🇺🇸 VIP Live Lounge 🇺🇸",
-    "🇬🇧 Private Cam Club 🇬🇧",
-    "🇨🇦 Interactive 18+ Room 🇨🇦",
-    "🇦🇺 Neon Pulse Live 🇦🇺",
-    "🇪🇸 Midnight Studio 🇪🇸",
-    "🇫🇷 Velvet Room VIP 🇫🇷"
-];
-
-const textosAleatorios = [
-    "Move your mouse or tap anywhere to interact ✨",
-    "Exclusive 18+ interactive experience • Tap NEXT for new theme 🔥",
-    "Live neural glow room • Follow the cursor & click for burst 💫",
-    "Private VIP lounge • Interactive motion & live chat 💋"
-];
-
-const themes = [
-    ['#ff0d76', '#8b5cf6', '#ec4899'],
-    ['#06b6d4', '#3b82f6', '#a855f7'],
-    ['#f43f5e', '#fb7185', '#f59e0b'],
-    ['#10b981', '#06b6d4', '#6366f1']
-];
-
-let currentTheme = 0;
-let particles = [];
+const particles = [];
 const pointer = { x: 0, y: 0, active: false };
 
-function updateMetaText() {
-    if (nameElement) nameElement.textContent = nombresAleatorios[Math.floor(Math.random() * nombresAleatorios.length)];
-    if (textElement) textElement.textContent = textosAleatorios[Math.floor(Math.random() * textosAleatorios.length)];
-    if (viewerCount) {
-        viewerCount.textContent = `${(Math.random() * 2.4 + 0.6).toFixed(1)}K`;
-    }
+function resizeStageCanvas() {
+    if (!stageCanvas || !wallStage) return;
+    stageCanvas.width = wallStage.clientWidth;
+    stageCanvas.height = wallStage.clientHeight;
 }
 
-function resizeCanvas() {
-    if (!canvas || !stageCard) return;
-    canvas.width = stageCard.clientWidth;
-    canvas.height = stageCard.clientHeight;
-}
-
-function createParticle(x, y, burst = false) {
-    const palette = themes[currentTheme];
+function spawnParticle(x, y, burst = false) {
+    const colors = ['#f43f5e', '#a855f7', '#38bdf8', '#fbbf24'];
     const angle = Math.random() * Math.PI * 2;
-    const speed = burst ? Math.random() * 4 + 1.5 : Math.random() * 1.2 + 0.3;
-    return {
-        x: x ?? Math.random() * (canvas ? canvas.width : 400),
-        y: y ?? Math.random() * (canvas ? canvas.height : 600),
+    const speed = burst ? Math.random() * 4.2 + 1.4 : Math.random() * 0.9 + 0.25;
+    particles.push({
+        x: x ?? Math.random() * (stageCanvas ? stageCanvas.width : 800),
+        y: y ?? Math.random() * (stageCanvas ? stageCanvas.height : 460),
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        r: burst ? Math.random() * 4 + 2 : Math.random() * 3 + 1.5,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        alpha: burst ? 1 : Math.random() * 0.6 + 0.3,
-        decay: burst ? 0.022 : 0.002
-    };
+        r: burst ? Math.random() * 3.5 + 1.5 : Math.random() * 2.2 + 0.8,
+        alpha: burst ? 0.95 : Math.random() * 0.45 + 0.2,
+        decay: burst ? 0.025 : 0.004,
+        color: colors[Math.floor(Math.random() * colors.length)]
+    });
 }
 
-function initParticles() {
-    particles = [];
-    for (let i = 0; i < 65; i++) {
-        particles.push(createParticle());
+function animateStage() {
+    if (!ctx || !stageCanvas) return;
+    ctx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
+
+    if (pointer.active) {
+        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 10, pointer.x, pointer.y, 170);
+        grad.addColorStop(0, 'rgba(255, 190, 140, 0.22)');
+        grad.addColorStop(1, 'rgba(255, 190, 140, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, stageCanvas.width, stageCanvas.height);
     }
-}
-
-function animate() {
-    if (!ctx || !canvas) return;
-    ctx.fillStyle = 'rgba(8, 8, 14, 0.22)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        if (pointer.active) {
-            const dx = pointer.x - p.x;
-            const dy = pointer.y - p.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 140 && dist > 1) {
-                p.vx += (dx / dist) * 0.14;
-                p.vy += (dy / dist) * 0.14;
-            }
-        }
-
-        p.vx *= 0.985;
-        p.vy *= 0.985;
         p.x += p.vx;
         p.y += p.vy;
         p.alpha -= p.decay;
 
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        if (p.alpha <= 0.05) {
-            particles[i] = createParticle();
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
             continue;
         }
 
@@ -113,104 +60,79 @@ function animate() {
     }
 
     ctx.globalAlpha = 1;
-    requestAnimationFrame(animate);
-}
-
-function nextStream() {
-    currentTheme = (currentTheme + 1) % themes.length;
-    updateMetaText();
-    if (canvas) {
-        for (let i = 0; i < 24; i++) {
-            particles.push(createParticle(canvas.width / 2, canvas.height / 2, true));
-        }
-    }
-}
-
-function recargarPagina() {
-    nextStream();
+    if (particles.length < 36) spawnParticle();
+    requestAnimationFrame(animateStage);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    resizeCanvas();
-    initParticles();
-    updateMetaText();
-    animate();
+    resizeStageCanvas();
+    for (let i = 0; i < 36; i++) spawnParticle();
+    animateStage();
 
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeStageCanvas);
 
-    if (stageCard) {
-        const handleMove = (clientX, clientY) => {
-            const rect = stageCard.getBoundingClientRect();
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
-            pointer.x = x;
-            pointer.y = y;
+    if (wallStage) {
+        wallStage.addEventListener('mousemove', (e) => {
+            const rect = wallStage.getBoundingClientRect();
+            pointer.x = e.clientX - rect.left;
+            pointer.y = e.clientY - rect.top;
             pointer.active = true;
 
-            if (cursorGlow) {
-                cursorGlow.style.left = `${x}px`;
-                cursorGlow.style.top = `${y}px`;
-                cursorGlow.style.opacity = '1';
+            if (particles.length < 90) {
+                spawnParticle(pointer.x, pointer.y, true);
             }
 
-            const rotateY = ((x / rect.width) - 0.5) * 10;
-            const rotateX = ((y / rect.height) - 0.5) * -10;
-            stageCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-            if (particles.length < 110) {
-                particles.push(createParticle(x, y, true));
-            }
-        };
-
-        stageCard.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
-        stageCard.addEventListener('touchmove', (e) => {
-            if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        stageCard.addEventListener('mouseleave', () => {
-            pointer.active = false;
-            if (cursorGlow) cursorGlow.style.opacity = '0';
-            stageCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+            windows.forEach((win) => {
+                const wRect = win.getBoundingClientRect();
+                const cx = wRect.left + wRect.width / 2;
+                const cy = wRect.top + wRect.height / 2;
+                const rx = Math.max(-14, Math.min(14, (cy - e.clientY) / 14));
+                const ry = Math.max(-14, Math.min(14, (e.clientX - cx) / 14));
+                win.style.transform = `perspective(500px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+            });
         });
 
-        stageCard.addEventListener('click', (e) => {
-            const rect = stageCard.getBoundingClientRect();
+        wallStage.addEventListener('mouseleave', () => {
+            pointer.active = false;
+            windows.forEach((win) => {
+                win.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        });
+
+        wallStage.addEventListener('click', (e) => {
+            const rect = wallStage.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            for (let i = 0; i < 18; i++) {
-                particles.push(createParticle(x, y, true));
+            for (let i = 0; i < 20; i++) spawnParticle(x, y, true);
+        });
+    }
+
+    windows.forEach((win) => {
+        win.addEventListener('click', () => {
+            windows.forEach((item) => item.classList.remove('arch-window--glow'));
+            win.classList.add('arch-window--glow');
+        });
+    });
+
+    shareButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const type = btn.dataset.share;
+            const pageUrl = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(document.title);
+            const targets = {
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
+                whatsapp: `https://wa.me/?text=${title}%20${pageUrl}`,
+                x: `https://twitter.com/intent/tweet?url=${pageUrl}&text=${title}`,
+                reddit: `https://www.reddit.com/submit?url=${pageUrl}&title=${title}`
+            };
+
+            if (type === 'copy' && navigator.clipboard) {
+                navigator.clipboard.writeText(window.location.href).catch(() => {});
+                return;
+            }
+            if (targets[type]) {
+                window.open(targets[type], '_blank', 'noopener,noreferrer');
             }
         });
-    }
-
-    if (likeBtn && likeCount) {
-        likeBtn.addEventListener('click', () => {
-            const liked = likeBtn.classList.toggle('liked');
-            const icon = likeBtn.querySelector('.material-icons');
-            if (icon) icon.textContent = liked ? 'favorite' : 'favorite_border';
-            likeCount.textContent = liked ? '4.4K' : '4.3K';
-        });
-    }
-
-    if (chatBtn) {
-        chatBtn.addEventListener('click', () => {
-            nextStream();
-        });
-    }
-
-    if (shareBtn) {
-        shareBtn.addEventListener('click', () => {
-            const label = shareBtn.querySelector('p');
-            if (navigator.share) {
-                navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
-            } else if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    if (label) {
-                        label.textContent = 'Copied';
-                        setTimeout(() => { label.textContent = '68'; }, 1500);
-                    }
-                }).catch(() => {});
-            }
-        });
-    }
+    });
 });
