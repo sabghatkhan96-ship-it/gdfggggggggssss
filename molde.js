@@ -1,7 +1,7 @@
 const wallStage = document.getElementById('wallStage');
 const stageCanvas = document.getElementById('stageCanvas');
 const ctx = stageCanvas ? stageCanvas.getContext('2d') : null;
-const windows = document.querySelectorAll('[data-tilt]');
+const recesses = document.querySelectorAll('[data-tilt]');
 const shareButtons = document.querySelectorAll('[data-share]');
 
 const particles = [];
@@ -14,17 +14,17 @@ function resizeStageCanvas() {
 }
 
 function spawnParticle(x, y, burst = false) {
-    const colors = ['#f43f5e', '#a855f7', '#38bdf8', '#fbbf24'];
+    const colors = ['#f472b6', '#a855f7', '#38bdf8', '#fbbf24'];
     const angle = Math.random() * Math.PI * 2;
-    const speed = burst ? Math.random() * 4.2 + 1.4 : Math.random() * 0.9 + 0.25;
+    const speed = burst ? Math.random() * 4.4 + 1.5 : Math.random() * 0.9 + 0.25;
     particles.push({
-        x: x ?? Math.random() * (stageCanvas ? stageCanvas.width : 800),
-        y: y ?? Math.random() * (stageCanvas ? stageCanvas.height : 460),
+        x: x ?? Math.random() * (stageCanvas ? stageCanvas.width : 1200),
+        y: y ?? Math.random() * (stageCanvas ? stageCanvas.height : 640),
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         r: burst ? Math.random() * 3.5 + 1.5 : Math.random() * 2.2 + 0.8,
         alpha: burst ? 0.95 : Math.random() * 0.45 + 0.2,
-        decay: burst ? 0.025 : 0.004,
+        decay: burst ? 0.024 : 0.004,
         color: colors[Math.floor(Math.random() * colors.length)]
     });
 }
@@ -34,9 +34,9 @@ function animateStage() {
     ctx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
 
     if (pointer.active) {
-        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 10, pointer.x, pointer.y, 170);
-        grad.addColorStop(0, 'rgba(255, 190, 140, 0.22)');
-        grad.addColorStop(1, 'rgba(255, 190, 140, 0)');
+        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 12, pointer.x, pointer.y, 190);
+        grad.addColorStop(0, 'rgba(255, 200, 150, 0.22)');
+        grad.addColorStop(1, 'rgba(255, 200, 150, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, stageCanvas.width, stageCanvas.height);
     }
@@ -60,13 +60,13 @@ function animateStage() {
     }
 
     ctx.globalAlpha = 1;
-    if (particles.length < 36) spawnParticle();
+    if (particles.length < 40) spawnParticle();
     requestAnimationFrame(animateStage);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
     resizeStageCanvas();
-    for (let i = 0; i < 36; i++) spawnParticle();
+    for (let i = 0; i < 40; i++) spawnParticle();
     animateStage();
 
     window.addEventListener('resize', resizeStageCanvas);
@@ -78,24 +78,24 @@ window.addEventListener('DOMContentLoaded', () => {
             pointer.y = e.clientY - rect.top;
             pointer.active = true;
 
-            if (particles.length < 90) {
+            if (particles.length < 95) {
                 spawnParticle(pointer.x, pointer.y, true);
             }
 
-            windows.forEach((win) => {
-                const wRect = win.getBoundingClientRect();
+            recesses.forEach((item) => {
+                const wRect = item.getBoundingClientRect();
                 const cx = wRect.left + wRect.width / 2;
                 const cy = wRect.top + wRect.height / 2;
                 const rx = Math.max(-14, Math.min(14, (cy - e.clientY) / 14));
                 const ry = Math.max(-14, Math.min(14, (e.clientX - cx) / 14));
-                win.style.transform = `perspective(500px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+                item.style.transform = `perspective(520px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
             });
         });
 
         wallStage.addEventListener('mouseleave', () => {
             pointer.active = false;
-            windows.forEach((win) => {
-                win.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale(1)';
+            recesses.forEach((item) => {
+                item.style.transform = 'perspective(520px) rotateX(0deg) rotateY(0deg) scale(1)';
             });
         });
 
@@ -107,10 +107,18 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    windows.forEach((win) => {
-        win.addEventListener('click', () => {
-            windows.forEach((item) => item.classList.remove('arch-window--glow'));
-            win.classList.add('arch-window--glow');
+    recesses.forEach((item) => {
+        item.addEventListener('click', () => {
+            recesses.forEach((el) => el.classList.remove('arch-recess--glow'));
+            item.classList.add('arch-recess--glow');
+        });
+    });
+
+    // Hide fallback silhouette automatically if user adds custom img/bay1..3.png sprites
+    document.querySelectorAll('.bay-sprite').forEach((img) => {
+        img.addEventListener('load', () => {
+            const sil = img.parentElement.querySelector('.bay-silhouette');
+            if (sil) sil.style.display = 'none';
         });
     });
 

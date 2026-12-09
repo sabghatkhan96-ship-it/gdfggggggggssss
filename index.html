@@ -7,21 +7,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="rating" content="adult">
     <meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
-    <meta name="description" content="Interactive 18+ VIP Lounge with animated 3-bay experience, custom themes, and live effects.">
-    <meta name="keywords" content="interactive lounge, 18+ vip experience, animated stage, adult entertainment, live interactive room">
+    <meta name="description" content="Interactive 18+ 3-Arch VIP Stage with mouse-reactive animations and Adsterra monetization.">
+    <meta name="keywords" content="interactive stage, 18+ vip lounge, animated gallery, adult entertainment, interactive experience">
     <meta name="4ba131c062600ee3d31942421928ad0b19e42689" content="4ba131c062600ee3d31942421928ad0b19e42689" />
-    <title>VIP Interactive Lounge (18+)</title>
+    <title>VIP 3-Arch Interactive Stage (18+)</title>
     <link rel="icon" href="img/favicon-16x16.png">
     <link rel="preconnect" href="https://ahuramazda.org" crossorigin>
     <link rel="preconnect" href="https://brijmohan.org" crossorigin>
     <meta property="og:type" content="website">
-    <meta property="og:title" content="VIP Interactive Lounge (18+)">
+    <meta property="og:title" content="VIP 3-Arch Interactive Stage (18+)">
     <meta property="og:image" content="https://pbs.twimg.com/media/GHRZR5SW4AAmPnX?format=jpg&name=large">
     <link rel="stylesheet" href="conten.css">
 </head>
 
 <body>
-    <!-- Left Floating Social Share Bar -->
+    <!-- Left Floating Social Share Dock (matches reference top-left bar) -->
     <nav class="social-dock" aria-label="Share">
         <button type="button" class="social-btn social-btn--fb" data-share="facebook" title="Share on Facebook" aria-label="Share on Facebook">f</button>
         <button type="button" class="social-btn social-btn--wa" data-share="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp">W</button>
@@ -30,114 +30,106 @@
         <button type="button" class="social-btn social-btn--cp" data-share="copy" title="Copy Link" aria-label="Copy Link">&#128279;</button>
     </nav>
 
-    <!-- Top Responsive Adsterra Banners (728x90 Desktop / 468x60 Tablet / 320x50 Mobile) -->
-    <header class="top-ad-bar" aria-label="Sponsored">
-        <div class="ad-slot ad-slot--728x90">
-            <script>
-              atOptions = {
-                'key' : '720e568f1797ad40de37660e20b2e80f',
-                'format' : 'iframe',
-                'height' : 90,
-                'width' : 728,
-                'params' : {}
-              };
-            </script>
-            <script data-cfasync="false" src="https://brijmohan.org/22/720e568f1797ad40de37660e20b2e80f"></script>
-        </div>
+    <!-- Full-Bleed 3-Arch Wall Stage -->
+    <main class="wall-stage" id="wallStage" aria-label="Interactive 3-Arch Stage">
+        <canvas id="stageCanvas" class="stage-canvas" aria-hidden="true"></canvas>
 
-        <div class="ad-slot ad-slot--468x60">
-            <script>
-              atOptions = {
-                'key' : '11f8d266a028c538f27c1eba82cf40f7',
-                'format' : 'iframe',
-                'height' : 60,
-                'width' : 468,
-                'params' : {}
-              };
-            </script>
-            <script data-cfasync="false" src="https://brijmohan.org/22/11f8d266a028c538f27c1eba82cf40f7"></script>
-        </div>
+        <div class="wall-columns">
+            <!-- Bay 1 (Left Arch + Wooden Ledge) -->
+            <section class="arch-bay" data-bay="0">
+                <div class="bay-crest bay-crest--cyan" aria-hidden="true"><span>01</span></div>
+                <div class="arch-recess" data-tilt>
+                    <div class="bay-aura bay-aura--cyan"></div>
+                    <img class="bay-sprite" src="img/bay1.png" alt="" onerror="this.style.display='none'">
+                    <div class="bay-silhouette" aria-hidden="true">
+                        <span class="sil-halo"></span>
+                        <span class="sil-core"></span>
+                    </div>
+                </div>
+                <div class="wooden-ledge"></div>
+                <span class="chalk-caption chalk-caption--left">Bay 1 &uarr;</span>
+            </section>
 
-        <div class="ad-slot ad-slot--320x50">
-            <script>
-              atOptions = {
-                'key' : '5b76ee6d0ee845020bb7de4e4c668f59',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-              };
-            </script>
-            <script data-cfasync="false" src="https://brijmohan.org/22/5b76ee6d0ee845020bb7de4e4c668f59"></script>
-        </div>
-    </header>
+            <div class="stone-pillar" aria-hidden="true"></div>
 
-    <div class="page-layout">
-        <!-- Left Desktop Skyscraper (160x600) -->
-        <aside class="left-sidebar" aria-label="Sponsored">
-            <div class="ad-slot ad-slot--160x600">
+            <!-- Bay 2 (Center Highlighted Arch with Purple Rim Glow) -->
+            <section class="arch-bay arch-bay--featured" data-bay="1">
+                <div class="bay-crest bay-crest--pink" aria-hidden="true"><span>VIP</span></div>
+                <div class="arch-recess arch-recess--glow" data-tilt>
+                    <div class="bay-aura bay-aura--purple"></div>
+                    <img class="bay-sprite" src="img/bay2.png" alt="" onerror="this.style.display='none'">
+                    <div class="bay-silhouette bay-silhouette--center" aria-hidden="true">
+                        <span class="sil-halo"></span>
+                        <span class="sil-core"></span>
+                    </div>
+                    <div class="floating-wand" aria-hidden="true"></div>
+                </div>
+                <span class="chalk-caption chalk-caption--center">Active &uarr;</span>
+            </section>
+
+            <div class="stone-pillar" aria-hidden="true"></div>
+
+            <!-- Bay 3 (Right Arch + Wooden Ledge) -->
+            <section class="arch-bay" data-bay="2">
+                <div class="bay-crest bay-crest--dark" aria-hidden="true"><span>03</span></div>
+                <div class="arch-recess" data-tilt>
+                    <div class="bay-aura bay-aura--rose"></div>
+                    <img class="bay-sprite" src="img/bay3.png" alt="" onerror="this.style.display='none'">
+                    <div class="bay-silhouette" aria-hidden="true">
+                        <span class="sil-halo"></span>
+                        <span class="sil-core"></span>
+                    </div>
+                </div>
+                <div class="wooden-ledge"></div>
+                <span class="chalk-caption chalk-caption--right">Bay 3 &uarr;</span>
+            </section>
+        </div>
+    </main>
+
+    <!-- Clean Adsterra Strip Below Stage (Full-width hero stays edge-to-edge above) -->
+    <section class="adsterra-strip" aria-label="Sponsored">
+        <div class="adsterra-row">
+            <div class="ad-slot ad-slot--728x90">
                 <script>
                   atOptions = {
-                    'key' : '7ff1f17146093cfef8bde10306c6fd83',
+                    'key' : '720e568f1797ad40de37660e20b2e80f',
                     'format' : 'iframe',
-                    'height' : 600,
-                    'width' : 160,
+                    'height' : 90,
+                    'width' : 728,
                     'params' : {}
                   };
                 </script>
-                <script data-cfasync="false" src="https://brijmohan.org/22/7ff1f17146093cfef8bde10306c6fd83"></script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/720e568f1797ad40de37660e20b2e80f"></script>
             </div>
-        </aside>
 
-        <!-- 3-Bay Interactive Arch Stage (Example Layout) -->
-        <main class="wall-stage" id="wallStage" aria-label="Interactive 3-Bay Stage">
-            <canvas id="stageCanvas" class="stage-canvas" aria-hidden="true"></canvas>
-
-            <div class="wall-columns">
-                <!-- Bay 1 -->
-                <section class="arch-bay" data-bay="0">
-                    <div class="floating-badge floating-badge--cyan">STAGE 01</div>
-                    <div class="arch-window" data-tilt>
-                        <div class="arch-ring"></div>
-                        <div class="arch-orb arch-orb--cyan"></div>
-                        <span class="arch-label">INTERACT</span>
-                    </div>
-                    <div class="wooden-ledge"></div>
-                    <span class="chalk-caption chalk-caption--left">Select &uarr;</span>
-                </section>
-
-                <div class="stone-pillar" aria-hidden="true"></div>
-
-                <!-- Bay 2 (Center Highlighted) -->
-                <section class="arch-bay arch-bay--featured" data-bay="1">
-                    <div class="floating-badge floating-badge--pink">VIP STAGE</div>
-                    <div class="arch-window arch-window--glow" data-tilt>
-                        <div class="arch-ring"></div>
-                        <div class="arch-orb arch-orb--pink"></div>
-                        <div class="floating-prop" id="draggableProp" title="Move or click"></div>
-                        <span class="arch-label">PULSE</span>
-                    </div>
-                    <span class="chalk-caption chalk-caption--center">Play &uarr;</span>
-                </section>
-
-                <div class="stone-pillar" aria-hidden="true"></div>
-
-                <!-- Bay 3 -->
-                <section class="arch-bay" data-bay="2">
-                    <div class="floating-badge floating-badge--dark">STAGE 03</div>
-                    <div class="arch-window" data-tilt>
-                        <div class="arch-ring"></div>
-                        <div class="arch-orb arch-orb--violet"></div>
-                        <span class="arch-label">GLOW</span>
-                    </div>
-                    <div class="wooden-ledge"></div>
-                    <span class="chalk-caption chalk-caption--right">Touch &uarr;</span>
-                </section>
+            <div class="ad-slot ad-slot--468x60">
+                <script>
+                  atOptions = {
+                    'key' : '11f8d266a028c538f27c1eba82cf40f7',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/11f8d266a028c538f27c1eba82cf40f7"></script>
             </div>
-        </main>
 
-        <!-- Right Companion Sidebar (Adsterra 300x250 + 160x300) -->
-        <aside class="desktop-sidebar" aria-label="Sponsored">
+            <div class="ad-slot ad-slot--320x50">
+                <script>
+                  atOptions = {
+                    'key' : '5b76ee6d0ee845020bb7de4e4c668f59',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/5b76ee6d0ee845020bb7de4e4c668f59"></script>
+            </div>
+        </div>
+
+        <div class="adsterra-cards">
             <div class="ad-slot ad-slot--300x250">
                 <script>
                   atOptions = {
@@ -163,11 +155,24 @@
                 </script>
                 <script data-cfasync="false" src="https://brijmohan.org/22/13db91bd084881a8aa3b0107dacada17"></script>
             </div>
-        </aside>
-    </div>
+
+            <div class="ad-slot ad-slot--160x600">
+                <script>
+                  atOptions = {
+                    'key' : '7ff1f17146093cfef8bde10306c6fd83',
+                    'format' : 'iframe',
+                    'height' : 600,
+                    'width' : 160,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://brijmohan.org/22/7ff1f17146093cfef8bde10306c6fd83"></script>
+            </div>
+        </div>
+    </section>
 
     <footer class="site-footer">
-        <p>18+ Only &bull; Interactive Stage Experience</p>
+        <p>18+ Only &bull; Interactive 3-Arch Stage</p>
     </footer>
 
     <script src="molde.js"></script>

@@ -6,43 +6,41 @@
 
 body {
   color: #fff;
-  background: radial-gradient(circle at 50% 25%, #2b120d 0%, #140806 65%, #090505 100%);
+  background: #230e08;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  padding: 14px 16px 20px 56px;
+  overflow-x: hidden;
 }
 
-/* Left Floating Social Share Bar */
+/* Left Floating Social Share Dock */
 .social-dock {
   position: fixed;
-  top: 76px;
-  left: 10px;
+  top: 20%;
+  left: 6px;
   z-index: 40;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.94);
-  padding: 5px;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 4px;
   border-radius: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
 }
 
 .social-btn {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border: none;
   border-radius: 4px;
   color: #fff;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: transform 0.18s ease, filter 0.18s ease;
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
 
 .social-btn:hover {
@@ -54,48 +52,18 @@ body {
 .social-btn--wa { background: #25d366; }
 .social-btn--x  { background: #111111; }
 .social-btn--rd { background: #ff4500; }
-.social-btn--cp { background: #64748b; font-size: 13px; }
+.social-btn--cp { background: #64748b; font-size: 12px; }
 
-/* Top Responsive Ad Bar */
-.top-ad-bar {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-/* Main Layout: Left Ad + 3-Bay Wall Stage + Right Ads */
-.page-layout {
-  width: 100%;
-  max-width: 1440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.left-sidebar,
-.desktop-sidebar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-
-/* 3-Bay Stone Wall Stage */
+/* Full-Bleed 3-Arch Terracotta Wall Stage */
 .wall-stage {
   position: relative;
-  flex: 1;
-  min-width: 0;
-  max-width: 900px;
-  min-height: 460px;
-  border-radius: 18px;
+  width: 100%;
+  min-height: 82vh;
   overflow: hidden;
-  background: linear-gradient(180deg, #6e3522 0%, #5a291a 55%, #441d12 100%);
-  border: 2px solid rgba(255, 196, 150, 0.18);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 80px rgba(0, 0, 0, 0.45);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 165, 110, 0.16), transparent 60%),
+    linear-gradient(180deg, #743925 0%, #612c1b 52%, #441c11 100%);
+  box-shadow: inset 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 -40px 80px rgba(0, 0, 0, 0.48);
 }
 
 .stage-canvas {
@@ -111,185 +79,227 @@ body {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 22px 1fr 22px 1fr;
-  min-height: 460px;
+  grid-template-columns: 1fr 34px 1fr 34px 1fr;
+  min-height: 82vh;
+  width: 100%;
   align-items: stretch;
 }
 
+/* Stone Pillars separating the 3 Bays */
 .stone-pillar {
-  background: linear-gradient(90deg, #4b2114 0%, #86462e 35%, #653120 70%, #3d190e 100%);
-  box-shadow: inset 0 18px 20px rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 0, 0, 0.4);
   position: relative;
+  background: linear-gradient(90deg, #431b0f 0%, #8c4b32 32%, #6e3723 68%, #36140b 100%);
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.45);
 }
 
 .stone-pillar::before,
 .stone-pillar::after {
   content: "";
   position: absolute;
-  left: -4px;
-  right: -4px;
-  height: 18px;
-  background: linear-gradient(90deg, #562819, #944f35, #4b2114);
+  left: -8px;
+  right: -8px;
+  height: 28px;
+  background: linear-gradient(90deg, #4d2013, #9e563a, #4d2013);
   border-radius: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
 }
 
-.stone-pillar::before { top: 32px; }
-.stone-pillar::after { bottom: 32px; }
+.stone-pillar::before { top: 44px; }
+.stone-pillar::after { bottom: 28px; }
 
-/* Individual Arch Bays */
+/* Each Arch Bay */
 .arch-bay {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 14px 36px;
+  padding: 36px 16px 40px;
   gap: 14px;
-  transition: background 0.3s ease;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 190, 150, 0.08), transparent 68%);
 }
 
-.arch-bay:hover {
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.06), transparent 72%);
-}
-
-/* Floating Top Badges (resembling the floating items above each arch) */
-.floating-badge {
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 11px;
+/* Floating Top Crests (curved wing-style badges above each arch) */
+.bay-crest {
+  width: 96px;
+  height: 44px;
+  border-radius: 14px 14px 36px 36px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  letter-spacing: 1.5px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42);
   animation: floatSlow 3.4s ease-in-out infinite;
 }
 
-.floating-badge--cyan {
-  background: linear-gradient(135deg, #bae6fd, #38bdf8);
-  color: #082f49;
+.bay-crest--cyan {
+  background: linear-gradient(135deg, #e0f2fe, #7dd3fc);
+  color: #0c4a6e;
+  transform: rotate(-10deg);
 }
 
-.floating-badge--pink {
-  background: linear-gradient(135deg, #fbcfe8, #f43f5e);
-  color: #fff;
-  animation-delay: 0.4s;
+.bay-crest--pink {
+  background: linear-gradient(135deg, #fce7f3, #f472b6);
+  color: #831843;
+  animation-delay: 0.45s;
 }
 
-.floating-badge--dark {
+.bay-crest--dark {
   background: linear-gradient(135deg, #27272a, #09090b);
-  border: 1px solid rgba(244, 63, 94, 0.55);
+  border: 1px solid rgba(244, 63, 94, 0.6);
   color: #fda4af;
-  animation-delay: 0.8s;
+  transform: rotate(10deg);
+  animation-delay: 0.9s;
 }
 
-/* Interactive Circular/Arch Windows */
-.arch-window {
+/* Circular / Arch Recess Window */
+.arch-recess {
   position: relative;
-  width: clamp(140px, 16vw, 190px);
-  height: clamp(140px, 16vw, 190px);
+  width: clamp(190px, 21vw, 270px);
+  height: clamp(190px, 21vw, 270px);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2a120d 0%, #120706 72%);
-  border: 8px solid #3c1c12;
-  box-shadow: inset 0 16px 32px rgba(0, 0, 0, 0.85), 0 14px 30px rgba(0, 0, 0, 0.5);
+  background: radial-gradient(circle at 38% 32%, #2c120b 0%, #120604 75%);
+  border: 10px solid #3c1b11;
+  box-shadow: inset 0 18px 36px rgba(0, 0, 0, 0.9), 0 18px 34px rgba(0, 0, 0, 0.55);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.16s ease-out, box-shadow 0.25s ease;
-  overflow: hidden;
+  transition: transform 0.16s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: visible;
 }
 
-.arch-window--glow {
+.arch-recess--glow {
+  border-color: #7e22ce;
   box-shadow:
-    inset 0 16px 32px rgba(0, 0, 0, 0.85),
-    0 0 26px rgba(168, 85, 247, 0.78),
-    0 0 54px rgba(139, 92, 246, 0.45);
-  border-color: #6b21a8;
+    inset 0 18px 36px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(168, 85, 247, 0.9),
+    0 0 64px rgba(139, 92, 246, 0.55);
 }
 
-.arch-window:hover {
+.arch-recess:hover {
   box-shadow:
-    inset 0 12px 24px rgba(0, 0, 0, 0.7),
-    0 0 28px rgba(244, 63, 94, 0.65);
+    inset 0 14px 28px rgba(0, 0, 0, 0.78),
+    0 0 26px rgba(244, 114, 182, 0.7),
+    0 0 54px rgba(168, 85, 247, 0.45);
 }
 
-.arch-ring {
+.bay-sprite {
+  position: relative;
+  z-index: 3;
+  max-width: 112%;
+  max-height: 112%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65));
+}
+
+.bay-aura {
   position: absolute;
-  inset: 12px;
+  inset: 14px;
   border-radius: 50%;
-  border: 2px dashed rgba(255, 255, 255, 0.22);
-  animation: spinSlow 14s linear infinite;
+  filter: blur(18px);
+  opacity: 0.7;
+  animation: pulseAura 2.6s ease-in-out infinite;
   pointer-events: none;
 }
 
-.arch-orb {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  filter: blur(1px);
-  animation: pulseOrb 2.4s ease-in-out infinite;
-  pointer-events: none;
-}
+.bay-aura--cyan   { background: rgba(56, 189, 248, 0.45); }
+.bay-aura--purple { background: rgba(168, 85, 247, 0.62); }
+.bay-aura--rose   { background: rgba(244, 63, 94, 0.45); }
 
-.arch-orb--cyan { background: radial-gradient(circle, #67e8f9, #0284c7); box-shadow: 0 0 28px #38bdf8; }
-.arch-orb--pink { background: radial-gradient(circle, #f9a8d4, #ec4899); box-shadow: 0 0 34px #ec4899; }
-.arch-orb--violet { background: radial-gradient(circle, #ddd6fe, #7c3aed); box-shadow: 0 0 28px #8b5cf6; }
-
-.floating-prop {
-  position: absolute;
-  right: 12px;
-  top: 18px;
-  width: 24px;
-  height: 54px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fb7185, #be185d);
-  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.65);
-  transform: rotate(22deg);
-  transition: transform 0.2s ease;
-  pointer-events: none;
-}
-
-.arch-window:hover .floating-prop {
-  transform: rotate(10deg) translateY(-6px) scale(1.08);
-}
-
-.arch-label {
+.bay-silhouette {
   position: relative;
   z-index: 2;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.sil-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  animation: spinSlow 14s linear infinite;
+}
+
+.sil-core {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 230, 0.9), rgba(236, 72, 153, 0.35));
+  box-shadow: 0 0 26px rgba(244, 114, 182, 0.75);
+}
+
+.floating-wand {
+  position: absolute;
+  right: -12px;
+  top: 12px;
+  width: 30px;
+  height: 76px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fb7185, #be185d);
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.7);
+  transform: rotate(24deg);
+  transition: transform 0.2s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.arch-recess:hover .floating-wand {
+  transform: rotate(10deg) translateY(-8px) scale(1.08);
 }
 
 /* Wooden Shelf Ledges */
 .wooden-ledge {
-  width: 78%;
-  height: 16px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #9a5b32 0%, #65381c 65%, #3d200f 100%);
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55);
+  width: 72%;
+  max-width: 260px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #a16236 0%, #6b3b1e 65%, #3d1f0e 100%);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
 }
 
-/* Hand-drawn Chalk Captions */
 .chalk-caption {
   font-family: "Comic Sans MS", "Segoe Script", cursive, sans-serif;
-  font-size: 18px;
-  color: rgba(25, 10, 6, 0.72);
+  font-size: 20px;
+  color: rgba(24, 9, 5, 0.78);
   text-shadow: 0 1px 0 rgba(255, 210, 180, 0.14);
-  transform: rotate(-6deg);
+  transform: rotate(-7deg);
   user-select: none;
 }
 
-.chalk-caption--right {
-  transform: rotate(5deg);
+.chalk-caption--right { transform: rotate(6deg); }
+
+/* Adsterra Strip Below Full-Bleed Stage */
+.adsterra-strip {
+  width: 100%;
+  background: #0c090a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
-/* Adsterra Ad Containers */
+.adsterra-row,
+.adsterra-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
 .ad-slot {
-  background: #111116;
+  background: #141217;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -299,62 +309,41 @@ body {
 
 .ad-slot--728x90 { min-width: 740px; min-height: 102px; }
 .ad-slot--468x60, .ad-slot--320x50 { display: none; }
-.ad-slot--160x600 { width: 174px; min-height: 614px; }
 .ad-slot--300x250 { width: 314px; min-height: 264px; }
 .ad-slot--160x300 { width: 174px; min-height: 314px; }
+.ad-slot--160x600 { width: 174px; min-height: 614px; }
 
 .site-footer {
-  margin-top: 14px;
+  background: #0c090a;
+  padding: 0 12px 16px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.45);
   text-align: center;
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(-2deg); }
-  50% { transform: translateY(-7px) rotate(2deg); }
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
 }
 
 @keyframes spinSlow {
   to { transform: rotate(360deg); }
 }
 
-@keyframes pulseOrb {
-  0%, 100% { transform: scale(0.94); opacity: 0.86; }
-  50% { transform: scale(1.08); opacity: 1; }
+@keyframes pulseAura {
+  0%, 100% { transform: scale(0.92); opacity: 0.62; }
+  50% { transform: scale(1.08); opacity: 0.92; }
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 1180px) {
-  .left-sidebar {
-    display: none;
-  }
-}
-
-@media (max-width: 960px) {
-  .page-layout {
-    flex-direction: column;
-  }
-}
-
+/* Responsive */
 @media (max-width: 760px) {
-  body {
-    padding: 10px 10px 18px;
+  .wall-stage,
+  .wall-columns {
+    min-height: auto;
   }
-
-  .social-dock {
-    top: auto;
-    bottom: 14px;
-    left: 10px;
-    flex-direction: row;
-  }
-
-  .ad-slot--728x90 { display: none; }
-  .ad-slot--468x60 { display: flex; min-width: 480px; min-height: 72px; }
 
   .wall-columns {
     grid-template-columns: 1fr;
-    min-height: auto;
   }
 
   .stone-pillar {
@@ -366,6 +355,16 @@ body {
   .stone-pillar::after {
     display: none;
   }
+
+  .social-dock {
+    top: auto;
+    bottom: 12px;
+    left: 10px;
+    flex-direction: row;
+  }
+
+  .ad-slot--728x90 { display: none; }
+  .ad-slot--468x60 { display: flex; min-width: 480px; min-height: 72px; }
 }
 
 @media (max-width: 495px) {
