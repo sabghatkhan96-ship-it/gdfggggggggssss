@@ -7,6 +7,7 @@ const likeBtn = document.getElementById('likeBtn');
 const likeCount = document.getElementById('likeCount');
 const chatBtn = document.getElementById('chatBtn');
 const shareBtn = document.getElementById('shareBtn');
+const viewerCount = document.getElementById('viewerCount');
 
 // Fast, lightweight clips (<7.5 MB) for instant initial open & snappy swaps
 const fastVideoSources = [
@@ -120,6 +121,10 @@ function pickRandomText(list) {
 function updateMetaText() {
     if (nameElement) nameElement.textContent = pickRandomText(nombresAleatorios);
     if (textElement) textElement.textContent = pickRandomText(textosAleatorios);
+    if (viewerCount) {
+        const count = (Math.random() * 2.4 + 0.6).toFixed(1);
+        viewerCount.textContent = `${count}K`;
+    }
 }
 
 function preloadNext() {

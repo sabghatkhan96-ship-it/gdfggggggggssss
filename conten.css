@@ -6,7 +6,7 @@
 
 body {
   color: white;
-  background-color: #08080a;
+  background: radial-gradient(circle at 50% 25%, #1c0b1e 0%, #08080a 65%);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -111,13 +111,44 @@ body {
   pointer-events: none;
 }
 
-/* 18+ badge top-right */
-.age-badge {
+/* Top-right 18+ & live viewer badges */
+.top-right-badges {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.viewer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.viewer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.age-badge {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 13, 118, 0.8);
   color: #fff;
   font-size: 11px;
@@ -125,7 +156,6 @@ body {
   letter-spacing: 0.8px;
   padding: 4px 8px;
   border-radius: 6px;
-  pointer-events: none;
 }
 
 /* Non-blocking Tap-to-Chat pill */
