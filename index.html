@@ -12,12 +12,8 @@
     <meta name="4ba131c062600ee3d31942421928ad0b19e42689" content="4ba131c062600ee3d31942421928ad0b19e42689" />
     <title>FREE LIVE CAMS (18+)</title>
     <link rel="icon" href="img/favicon-16x16.png">
-    <link rel="preconnect" href="https://assets-global.website-files.com" crossorigin>
-    <link rel="preconnect" href="https://s3.amazonaws.com" crossorigin>
     <link rel="preconnect" href="https://ahuramazda.org" crossorigin>
     <link rel="preconnect" href="https://brijmohan.org" crossorigin>
-    <link rel="dns-prefetch" href="https://assets-global.website-files.com">
-    <link rel="dns-prefetch" href="https://s3.amazonaws.com">
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="FREE LIVE CAMS">
@@ -122,12 +118,9 @@
                     <span class="age-badge">18+</span>
                 </div>
 
-                <!-- Dual video players for instant zero-wait switching -->
-                <video id="videoA" class="video__player is-active" autoplay muted loop playsinline preload="auto"></video>
-                <video id="videoB" class="video__player" muted loop playsinline preload="auto"></video>
-
-                <!-- Buffering indicator (hidden as soon as video frames are ready) -->
-                <div id="videoSpinner" class="video-spinner" aria-hidden="true"></div>
+                <!-- Interactive mouse-reactive animation canvas -->
+                <canvas id="interactiveCanvas" class="interactive-canvas" aria-hidden="true"></canvas>
+                <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
                 <!-- Non-blocking Tap-to-Chat banner -->
                 <button type="button" class="tap-cta" onclick="nextStream();" aria-label="Switch cam stream">
