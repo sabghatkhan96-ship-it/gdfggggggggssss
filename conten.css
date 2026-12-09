@@ -16,14 +16,14 @@ body {
   padding: 16px;
 }
 
-/* Centered 2-column stage: Video Player + 300x250 Companion Ad */
+/* Centered 3-column stage: Left 160x600 + Video Player + Right 300x250/160x300 */
 .desktop-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 3vw, 36px);
+  gap: clamp(16px, 2.5vw, 28px);
   width: 100%;
-  max-width: 860px;
+  max-width: 1080px;
 }
 
 .app__videos {
@@ -360,9 +360,17 @@ body {
   animation: parpadeo 1s infinite;
 }
 
-/* Right Companion Sidebar (300x250 Banner) */
+/* Top Responsive Ad Bar (728x90 / 468x60 / 320x50) */
+.top-ad-bar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.left-sidebar,
 .desktop-sidebar {
-  width: 314px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -381,9 +389,35 @@ body {
   overflow: hidden;
 }
 
+.ad-slot iframe {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.ad-slot--728x90 {
+  min-width: 740px;
+  min-height: 102px;
+}
+
+.ad-slot--468x60,
+.ad-slot--320x50 {
+  display: none;
+}
+
+.ad-slot--160x600 {
+  width: 174px;
+  min-height: 614px;
+}
+
 .ad-slot--300x250 {
   width: 314px;
   min-height: 264px;
+}
+
+.ad-slot--160x300 {
+  width: 174px;
+  min-height: 314px;
 }
 
 .site-footer {
@@ -393,10 +427,28 @@ body {
   text-align: center;
 }
 
+@media (max-width: 1020px) {
+  .left-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ad-slot--728x90 {
+    display: none;
+  }
+
+  .ad-slot--468x60 {
+    display: flex;
+    min-width: 480px;
+    min-height: 72px;
+  }
+}
+
 /* Tablet / Mobile responsive layout */
 @media (max-width: 740px) {
   body {
-    padding: 0 0 12px;
+    padding: 8px 0 14px;
   }
 
   .desktop-stage {
@@ -414,5 +466,17 @@ body {
   .desktop-sidebar {
     width: 100%;
     padding: 0 8px;
+  }
+}
+
+@media (max-width: 495px) {
+  .ad-slot--468x60 {
+    display: none;
+  }
+
+  .ad-slot--320x50 {
+    display: flex;
+    min-width: 332px;
+    min-height: 62px;
   }
 }
